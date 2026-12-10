@@ -70,7 +70,6 @@ export function LoginPage() {
             </Link>
           </p>
         </div>
-        <p className="mt-6 text-center text-xs text-neutral-400">{BRAND.footer}</p>
       </div>
     </div>
   );

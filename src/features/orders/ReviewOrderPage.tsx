@@ -104,6 +104,7 @@ export function ReviewOrderPage() {
           onClick={handlePlaceOrder}
           icon={<ShoppingBag className="h-4 w-4" strokeWidth={1.5} />}
           size="lg"
+          className="w-full sm:w-auto"
         >
           Place order
         </Button>

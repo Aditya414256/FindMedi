@@ -156,24 +156,25 @@ export function StoreSelectionPage() {
             const hasMissing = store.missing_medicines && store.missing_medicines.length > 0 && store.missing_medicines[0] !== null;
             return (
               <Card key={store.store_id} hoverable className={hasMissing ? '' : 'cursor-pointer'} onClick={() => !hasMissing && selectStore(store.store_id, store)}>
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold truncate">{store.store_name}</h3>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-sm font-semibold break-words">{store.store_name}</h3>
                       <Badge variant={store.is_open ? 'completed' : 'rejected'} className="shrink-0">
                         {store.is_open ? 'Open' : 'Closed'}
                       </Badge>
                     </div>
-                    <p className="mt-0.5 text-xs text-neutral-500 truncate">{store.address}</p>
+                    <p className="mt-0.5 text-xs text-neutral-500 break-words">{store.address}</p>
                     {isPickup && store.distance_km > 0 && (
                       <p className="mt-0.5 text-xs text-neutral-500">{formatDistance(store.distance_km)} away</p>
                     )}
                   </div>
-                  <div className="text-right shrink-0 flex flex-col items-end gap-2">
+                  <div className="flex w-full flex-col gap-2 shrink-0 sm:w-auto sm:items-end sm:text-right">
                     <p className="text-sm font-semibold text-primary-800">{formatPrice(store.total_price)}</p>
                     {!hasMissing && (
                       <Button
                         size="sm"
+                        className="w-full sm:w-auto"
                         onClick={(e) => { e.stopPropagation(); selectStore(store.store_id, store); }}
                         aria-label={`Select ${store.store_name}`}
                       >
@@ -205,6 +206,7 @@ export function StoreSelectionPage() {
                           <Button
                             size="sm"
                             variant="secondary"
+                            className="w-full sm:w-auto"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleRemoveMissing(store.missing_medicines.filter(Boolean), store.store_id, store);

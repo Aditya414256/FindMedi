@@ -8,7 +8,7 @@
 --   customer@findmedicine.test    customer      Demo customer
 --   store1@findmedicine.test      store_owner   Owns "Shirpur Medical Store"
 --   store2@findmedicine.test      store_owner   Owns "HealthPlus Pharmacy"
---   store3@findmedicine.test      store_owner   Owns "Apollo Pharmacy Shirpur"
+--   store3@findmedicine.test      store_owner   Owns "CarePoint Pharmacy"
 --   store4@findmedicine.test      store_owner   Owns "Lifeline Medicals"
 -- =============================================================================
 
@@ -96,7 +96,7 @@ VALUES
    ARRAY['425405']),
   ('c0000000-0000-0000-0000-000000000003',
    'a0000000-0000-0000-0000-000000000003',
-   'Apollo Pharmacy Shirpur',
+   'CarePoint Pharmacy',
    'Near Bus Stand, Shirpur, Maharashtra 425405',
    21.3500, 74.8780,
    true, true,

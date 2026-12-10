@@ -93,11 +93,11 @@ export function StoreDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold">Orders — {store.name}</h1>
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-xl font-bold break-words">Orders — {store.name}</h1>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           {unreadCount > 0 && (
-            <Button variant="ghost" size="sm" onClick={markAllAsRead} icon={<CheckCheck className="h-4 w-4" strokeWidth={1.5} />}>
+            <Button variant="ghost" size="sm" onClick={markAllAsRead} className="w-full sm:w-auto" icon={<CheckCheck className="h-4 w-4" strokeWidth={1.5} />}>
               Mark all read
             </Button>
           )}
@@ -105,6 +105,7 @@ export function StoreDashboard() {
             variant={alertsEnabled ? 'secondary' : 'primary'}
             size="sm"
             onClick={enableAlerts}
+            className="w-full sm:w-auto"
             icon={alertsEnabled
               ? <Bell className="h-4 w-4" strokeWidth={1.5} />
               : <BellOff className="h-4 w-4" strokeWidth={1.5} />
@@ -165,12 +166,12 @@ function OrderRow({ order }: { order: Order }) {
   return (
     <Link to={`/dashboard/orders/${order.id}`}>
       <Card hoverable>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium capitalize">{order.fulfilment_type} order</p>
             <p className="text-xs text-neutral-500">{new Date(order.created_at).toLocaleString('en-IN')}</p>
           </div>
-          <div className="flex items-center gap-3 text-right">
+          <div className="flex items-center justify-between gap-3 sm:justify-end sm:text-right">
             <p className="text-sm font-semibold">{formatPrice(order.total)}</p>
             <OrderStatusBadge status={order.status} />
           </div>

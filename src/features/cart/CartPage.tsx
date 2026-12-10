@@ -32,38 +32,40 @@ export function CartPage() {
       <Card noPadding>
         <div className="divide-y divide-neutral-100">
           {items.map(item => (
-            <div key={item.medicine.id} className="flex items-center gap-4 px-4 py-3 sm:px-5">
+            <div key={item.medicine.id} className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-neutral-900 truncate">{item.medicine.name}</p>
+                <p className="text-sm font-medium text-neutral-900 break-words">{item.medicine.name}</p>
                 <p className="text-xs text-neutral-500">{item.medicine.generic_name} · {item.medicine.strength}</p>
                 {item.medicine.requires_prescription && (
                   <Badge variant="info" className="mt-1">Prescription required</Badge>
                 )}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-2 sm:justify-end">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => updateQuantity(item.medicine.id, item.quantity - 1)}
+                    className="flex h-7 w-7 items-center justify-center rounded-md border border-neutral-300 text-neutral-600 hover:bg-neutral-50"
+                    aria-label="Decrease quantity"
+                  >
+                    <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </button>
+                  <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
+                  <button
+                    onClick={() => updateQuantity(item.medicine.id, item.quantity + 1)}
+                    className="flex h-7 w-7 items-center justify-center rounded-md border border-neutral-300 text-neutral-600 hover:bg-neutral-50"
+                    aria-label="Increase quantity"
+                  >
+                    <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </button>
+                </div>
                 <button
-                  onClick={() => updateQuantity(item.medicine.id, item.quantity - 1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-md border border-neutral-300 text-neutral-600 hover:bg-neutral-50"
-                  aria-label="Decrease quantity"
+                  onClick={() => removeItem(item.medicine.id)}
+                  className="rounded-lg p-1.5 text-neutral-400 hover:bg-red-50 hover:text-accent"
+                  aria-label="Remove item"
                 >
-                  <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </button>
-                <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
-                <button
-                  onClick={() => updateQuantity(item.medicine.id, item.quantity + 1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-md border border-neutral-300 text-neutral-600 hover:bg-neutral-50"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
-              <button
-                onClick={() => removeItem(item.medicine.id)}
-                className="rounded-lg p-1.5 text-neutral-400 hover:bg-red-50 hover:text-accent"
-                aria-label="Remove item"
-              >
-                <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-              </button>
             </div>
           ))}
         </div>
@@ -79,6 +81,7 @@ export function CartPage() {
         <Button
           onClick={() => navigate('/order/fulfilment')}
           icon={<ArrowRight className="h-4 w-4" strokeWidth={1.5} />}
+          className="w-full sm:w-auto"
         >
           Checkout
         </Button>

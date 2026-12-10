@@ -2,8 +2,6 @@
 
 A medicine ordering web app — place orders for pickup or home delivery from nearby pharmacies.
 
-> **College project. Not for real medical use.**
-
 ---
 
 ## Demo Accounts
@@ -15,7 +13,7 @@ All accounts use password: **`Test1234!`**
 | `customer@findmedicine.test` | Customer | — |
 | `store1@findmedicine.test` | Store Owner | Shirpur Medical Store |
 | `store2@findmedicine.test` | Store Owner | HealthPlus Pharmacy |
-| `store3@findmedicine.test` | Store Owner | Apollo Pharmacy Shirpur |
+| `store3@findmedicine.test` | Store Owner | CarePoint Pharmacy |
 | `store4@findmedicine.test` | Store Owner | Lifeline Medicals |
 
 ---

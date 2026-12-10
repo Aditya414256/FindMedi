@@ -146,10 +146,10 @@ export function StoreOrderDetail() {
 
       <Card>
         <h3 className="text-sm font-semibold mb-2">Customer</h3>
-        <div className="grid grid-cols-2 gap-2 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
           <div>
             <p className="text-xs text-neutral-500">Name</p>
-            <p className="font-medium">{customer?.full_name ?? '—'}</p>
+            <p className="font-medium break-words">{customer?.full_name ?? '—'}</p>
           </div>
           <div>
             <p className="text-xs text-neutral-500">Phone</p>
@@ -164,9 +164,9 @@ export function StoreOrderDetail() {
             <p className="font-medium">{formatPrice(order.total)}</p>
           </div>
           {order.delivery_address && (
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <p className="text-xs text-neutral-500">Delivery address</p>
-              <p className="font-medium">{order.delivery_address}, {order.delivery_pincode}</p>
+              <p className="font-medium break-words">{order.delivery_address}, {order.delivery_pincode}</p>
             </div>
           )}
         </div>
@@ -207,7 +207,7 @@ export function StoreOrderDetail() {
                   <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
                 </a>
               ) : (
-                <img src={prescriptionUrl} alt="Prescription" className="max-h-80 rounded-lg border" />
+                <img src={prescriptionUrl} alt="Prescription" className="max-h-80 max-w-full h-auto rounded-lg border" />
               )}
             </div>
           ) : (
@@ -219,9 +219,9 @@ export function StoreOrderDetail() {
       {order.status === 'pending' && (
         <Card>
           <h3 className="text-sm font-semibold mb-3">Actions</h3>
-          <div className="flex gap-2">
-            <Button loading={loading} onClick={() => updateStatus('accepted')}>Accept</Button>
-            <Button variant="danger" loading={loading} onClick={() => setShowRejectForm(!showRejectForm)}>Reject</Button>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Button loading={loading} onClick={() => updateStatus('accepted')} className="w-full sm:w-auto">Accept</Button>
+            <Button variant="danger" loading={loading} onClick={() => setShowRejectForm(!showRejectForm)} className="w-full sm:w-auto">Reject</Button>
           </div>
 
           {showRejectForm && (
@@ -244,6 +244,7 @@ export function StoreOrderDetail() {
                 variant="danger" size="sm" loading={loading}
                 disabled={!rejectReason.trim()}
                 onClick={() => updateStatus('rejected', { reject_reason: rejectReason })}
+                className="w-full sm:w-auto"
               >
                 Confirm rejection
               </Button>
@@ -255,7 +256,7 @@ export function StoreOrderDetail() {
       {order.status === 'accepted' && (
         <Card>
           <h3 className="text-sm font-semibold mb-3">Actions</h3>
-          <Button loading={loading} onClick={() => updateStatus(isPickup ? 'ready' : 'out_for_delivery')}>
+          <Button loading={loading} onClick={() => updateStatus(isPickup ? 'ready' : 'out_for_delivery')} className="w-full sm:w-auto">
             {isPickup ? 'Mark ready for pickup' : 'Mark out for delivery'}
           </Button>
         </Card>
@@ -265,15 +266,15 @@ export function StoreOrderDetail() {
         <Card>
           <h3 className="text-sm font-semibold mb-3">Complete order</h3>
           <p className="mb-2 text-xs text-neutral-500">Enter the 4-digit handover code from the customer.</p>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Input
               value={handoverInput}
               onChange={e => setHandoverInput(e.target.value)}
               placeholder="0000" maxLength={4}
-              className="w-24 text-center font-mono text-lg"
+              className="w-full sm:w-24 text-center font-mono text-lg"
             />
-            <Button loading={loading} onClick={handleComplete}>Complete</Button>
-            <Button variant="secondary" loading={loading} onClick={() => updateStatus('not_collected')}>
+            <Button loading={loading} onClick={handleComplete} className="w-full sm:w-auto">Complete</Button>
+            <Button variant="secondary" loading={loading} onClick={() => updateStatus('not_collected')} className="w-full sm:w-auto">
               Not collected
             </Button>
           </div>

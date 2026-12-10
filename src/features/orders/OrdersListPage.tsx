@@ -56,12 +56,12 @@ export function OrdersListPage() {
         {orders.map(order => (
           <Link key={order.id} to={`/orders/${order.id}`}>
             <Card hoverable className="mb-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-medium capitalize">{order.fulfilment_type} order</p>
                   <p className="text-xs text-neutral-500">{new Date(order.created_at).toLocaleString('en-IN')}</p>
                 </div>
-                <div className="text-right flex items-center gap-3">
+                <div className="flex items-center justify-between gap-3 sm:justify-end sm:text-right">
                   <p className="text-sm font-semibold">{formatPrice(order.total)}</p>
                   <OrderStatusBadge status={order.status} />
                 </div>

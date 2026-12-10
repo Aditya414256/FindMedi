@@ -96,14 +96,14 @@ export function StoreSetupPage() {
         <div className="flex flex-col gap-4">
           <Input label="Store name" required value={form.name} onChange={e => update('name', e.target.value)} placeholder="e.g. MedPlus Pharmacy" />
           <Input label="Address" required value={form.address} onChange={e => update('address', e.target.value)} placeholder="Full address" />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input label="Latitude" required value={form.lat} onChange={e => update('lat', e.target.value)} placeholder="21.3500" />
             <Input label="Longitude" required value={form.lng} onChange={e => update('lng', e.target.value)} placeholder="74.8800" />
           </div>
-          <Button variant="secondary" size="sm" onClick={captureLocation} loading={geoLoading} icon={<MapPin className="h-4 w-4" strokeWidth={1.5} />}>
+          <Button variant="secondary" size="sm" onClick={captureLocation} loading={geoLoading} className="w-full sm:w-auto" icon={<MapPin className="h-4 w-4" strokeWidth={1.5} />}>
             Use my current location
           </Button>
-          <div className="flex gap-6">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-6">
             <label className="flex items-center gap-2 text-sm cursor-pointer">
               <input type="checkbox" checked={form.is_open} onChange={e => update('is_open', e.target.checked)} className="rounded border-neutral-300" />
               Store is open
@@ -117,7 +117,7 @@ export function StoreSetupPage() {
             <Input label="Serviceable pincodes" value={form.serviceable_pincodes} onChange={e => update('serviceable_pincodes', e.target.value)} placeholder="425405, 425001" hint="Comma-separated pincodes" />
           )}
           <div className="flex justify-end">
-            <Button loading={loading} onClick={handleSave} icon={<Save className="h-4 w-4" strokeWidth={1.5} />}>
+            <Button loading={loading} onClick={handleSave} className="w-full sm:w-auto" icon={<Save className="h-4 w-4" strokeWidth={1.5} />}>
               {store ? 'Save changes' : 'Create store'}
             </Button>
           </div>

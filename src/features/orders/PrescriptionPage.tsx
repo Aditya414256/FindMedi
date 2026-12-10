@@ -90,7 +90,7 @@ export function PrescriptionPage() {
           <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3">
             <FileText className="h-8 w-8 shrink-0 text-primary-600" strokeWidth={1.5} />
             <div className="flex-1 min-w-0">
-              <p className="truncate text-sm font-medium">{file.name}</p>
+              <p className="break-words text-sm font-medium">{file.name}</p>
               <p className="text-xs text-neutral-500">{(file.size / 1024).toFixed(0)} KB</p>
             </div>
             {uploaded && <Check className="h-5 w-5 text-green-600" strokeWidth={1.5} />}
@@ -103,14 +103,14 @@ export function PrescriptionPage() {
           </div>
         )}
 
-        <div className="mt-4 flex justify-end gap-2">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
           {file && !uploaded && (
-            <Button onClick={handleUpload} loading={uploading}>
+            <Button onClick={handleUpload} loading={uploading} className="w-full sm:w-auto">
               Upload
             </Button>
           )}
           {uploaded && (
-            <Button onClick={() => navigate('/order/review')}>
+            <Button onClick={() => navigate('/order/review')} className="w-full sm:w-auto">
               Continue to review
             </Button>
           )}

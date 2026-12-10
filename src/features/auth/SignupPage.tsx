@@ -66,7 +66,7 @@ export function SignupPage() {
 
             <fieldset>
               <legend className="mb-2 text-sm font-medium text-neutral-700">I am a</legend>
-              <div className="flex gap-3">
+              <div className="flex flex-col sm:flex-row gap-3">
                 {(['customer', 'store_owner'] as const).map(r => (
                   <label
                     key={r}
@@ -101,7 +101,6 @@ export function SignupPage() {
             </Link>
           </p>
         </div>
-        <p className="mt-6 text-center text-xs text-neutral-400">{BRAND.footer}</p>
       </div>
     </div>
   );

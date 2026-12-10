@@ -108,7 +108,7 @@ export function OrderTrackingPage() {
       )}
 
       <Card>
-        <div className="grid grid-cols-2 gap-3 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div>
             <p className="text-xs text-neutral-500">Type</p>
             <p className="font-medium capitalize">{order.fulfilment_type}</p>
@@ -130,9 +130,9 @@ export function OrderTrackingPage() {
             </p>
           </div>
           {order.delivery_address && (
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <p className="text-xs text-neutral-500">Delivery address</p>
-              <p className="font-medium">{order.delivery_address}, {order.delivery_pincode}</p>
+              <p className="font-medium break-words">{order.delivery_address}, {order.delivery_pincode}</p>
             </div>
           )}
           <div>
@@ -162,12 +162,12 @@ export function OrderTrackingPage() {
       )}
 
       {order.status === 'pending' && (
-        <div className="flex items-center justify-between rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-3">
           <div className="flex items-center gap-2 text-sm text-yellow-800">
-            <Clock className="h-4 w-4" strokeWidth={1.5} />
+            <Clock className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             Waiting for store to accept…
           </div>
-          <Button variant="danger" size="sm" onClick={handleCancel}>
+          <Button variant="danger" size="sm" onClick={handleCancel} className="w-full sm:w-auto">
             Cancel
           </Button>
         </div>
@@ -175,8 +175,8 @@ export function OrderTrackingPage() {
 
       {isTerminal && ['rejected', 'cancelled', 'expired'].includes(order.status) && (
         <div className="flex justify-center">
-          <Link to="/catalog">
-            <Button variant="secondary">Order again</Button>
+          <Link to="/catalog" className="w-full sm:w-auto">
+            <Button variant="secondary" className="w-full sm:w-auto">Order again</Button>
           </Link>
         </div>
       )}

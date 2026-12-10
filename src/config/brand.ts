@@ -2,5 +2,4 @@
 export const BRAND = {
   name: 'FindMedicine',
   tagline: 'Your neighbourhood pharmacy, online.',
-  footer: 'College project. Not for real medical use.',
 } as const;

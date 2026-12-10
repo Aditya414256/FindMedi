@@ -9,7 +9,7 @@
  * Demo accounts (password: Test1234!)
  *   customer@findmedicine.test  — customer
  *   store1@findmedicine.test    — owner of "Shirpur Medical Store"
- *   store3@findmedicine.test    — owner of "Apollo Pharmacy Shirpur" (delivery)
+ *   store3@findmedicine.test    — owner of "CarePoint Pharmacy" (delivery)
  */
 
 import { test, expect, Page, BrowserContext } from '@playwright/test';
@@ -484,9 +484,7 @@ test('8: Store with stock 1 shows as missing the item when customer wants 2', as
 
     await customerPage.waitForSelector('text=Shirpur Medical Store', { timeout: 15_000 });
 
-    const shirpurCard = customerPage.locator('div', { hasText: 'Shirpur Medical Store' })
-      .filter({ has: customerPage.getByRole('heading', { name: 'Shirpur Medical Store' }) })
-      .first();
+    const shirpurCard = customerPage.locator('div.rounded-xl', { hasText: 'Shirpur Medical Store' }).first();
 
     await expect(shirpurCard.getByText(/missing:.*betadine/i)).toBeVisible({ timeout: 10_000 });
     await expect(shirpurCard.getByText(/only 1 left/i)).toBeVisible();

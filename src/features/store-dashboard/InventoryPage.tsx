@@ -209,7 +209,7 @@ function InventoryRowEdit({ row, onUpdate }: {
           value={price}
           onChange={e => setPrice(e.target.value)}
           onBlur={() => { const v = parseFloat(price); if (v > 0) onUpdate(row.medicine_id, 'price', v); }}
-          className="w-20 rounded border border-neutral-200 px-2 py-1 text-sm"
+          className="w-20 rounded border border-neutral-200 px-2 py-1 text-base sm:text-sm"
         />
       </td>
       <td className="px-4 py-2">
@@ -218,7 +218,7 @@ function InventoryRowEdit({ row, onUpdate }: {
           value={stock}
           onChange={e => setStock(e.target.value)}
           onBlur={() => { const v = parseInt(stock, 10); if (v >= 0) onUpdate(row.medicine_id, 'stock', v); }}
-          className="w-16 rounded border border-neutral-200 px-2 py-1 text-sm"
+          className="w-16 rounded border border-neutral-200 px-2 py-1 text-base sm:text-sm"
         />
       </td>
     </tr>

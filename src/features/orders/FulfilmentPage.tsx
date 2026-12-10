@@ -145,6 +145,7 @@ export function FulfilmentPage() {
         <Button
           disabled={!choice || (choice === 'delivery' && (!address.trim() || !pincode.trim()))}
           onClick={proceed}
+          className="w-full sm:w-auto"
         >
           Continue
         </Button>
