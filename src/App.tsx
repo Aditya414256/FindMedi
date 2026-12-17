@@ -22,6 +22,7 @@ import { StoreSetupPage } from './features/store-dashboard/StoreSetupPage';
 import { AppLayout } from './components/layout/AppLayout';
 import { CartProvider } from './features/cart/CartProvider';
 import { useAuth } from './features/auth/useAuth';
+import { isSupabaseConfigured } from './lib/supabase';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -69,6 +70,21 @@ function AppRoutes() {
 }
 
 export default function App() {
+  if (!isSupabaseConfigured) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-surface px-4">
+        <div className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 text-center shadow-sm">
+          <h1 className="text-lg font-bold text-neutral-900">Configuration required</h1>
+          <p className="mt-2 text-sm text-neutral-600">
+            Supabase environment variables (<code className="rounded bg-neutral-100 px-1 py-0.5 text-xs">VITE_SUPABASE_URL</code> and{' '}
+            <code className="rounded bg-neutral-100 px-1 py-0.5 text-xs">VITE_SUPABASE_ANON_KEY</code>) are missing.
+            Add them in your hosting environment settings and redeploy.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
