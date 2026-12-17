@@ -103,6 +103,7 @@ export function StoreOrderDetail() {
       toast.success(`Order marked as ${status}`);
       queryClient.invalidateQueries({ queryKey: ['store-order', orderId] });
       queryClient.invalidateQueries({ queryKey: ['store-orders'] });
+      queryClient.invalidateQueries({ queryKey: ['store-inventory'] });
     } catch (err: any) {
       toast.error(err.message || 'Failed to update');
     } finally {
