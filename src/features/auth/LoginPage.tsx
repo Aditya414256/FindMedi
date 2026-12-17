@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { LogIn } from 'lucide-react';
+import { LogIn, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from './useAuth';
 import { Button } from '../../components/ui/Button';
@@ -13,7 +13,13 @@ export function LoginPage() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (authLoading) return null;
+  if (authLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-surface">
+        <Loader2 className="h-8 w-8 animate-spin text-primary-600" />
+      </div>
+    );
+  }
   if (session && profile) {
     return <Navigate to={profile.role === 'store_owner' ? '/dashboard' : '/catalog'} replace />;
   }
