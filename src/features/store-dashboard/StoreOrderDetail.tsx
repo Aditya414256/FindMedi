@@ -62,13 +62,14 @@ export function StoreOrderDetail() {
     enabled: !!order,
   });
 
-  const { data: prescriptionUrl } = useQuery({
+  const { data: prescriptionUrl, isError: prescriptionError } = useQuery({
     queryKey: ['prescription-url', order?.prescription_path],
     queryFn: async () => {
       if (!order?.prescription_path) return null;
-      const { data } = await supabase.storage
+      const { data, error } = await supabase.storage
         .from('prescriptions')
         .createSignedUrl(order.prescription_path, 300);
+      if (error) throw error;
       return data?.signedUrl ?? null;
     },
     enabled: !!order?.prescription_path,
@@ -210,6 +211,8 @@ export function StoreOrderDetail() {
                 <img src={prescriptionUrl} alt="Prescription" className="max-h-80 max-w-full h-auto rounded-lg border" />
               )}
             </div>
+          ) : prescriptionError ? (
+            <p className="text-sm text-accent">Unable to load prescription.</p>
           ) : (
             <p className="text-sm text-neutral-500">No prescription uploaded.</p>
           )}
