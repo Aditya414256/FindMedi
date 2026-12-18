@@ -9,6 +9,10 @@ export interface Database {
           full_name: string;
           phone: string;
           role: 'customer' | 'store_owner';
+          drug_license_number: string | null;
+          store_certificate_path: string | null;
+          legal_document_path: string | null;
+          verification_status: 'pending' | 'verified' | 'rejected' | null;
           created_at: string;
         };
         Insert: {
@@ -16,6 +20,10 @@ export interface Database {
           full_name: string;
           phone: string;
           role: 'customer' | 'store_owner';
+          drug_license_number?: string | null;
+          store_certificate_path?: string | null;
+          legal_document_path?: string | null;
+          verification_status?: 'pending' | 'verified' | 'rejected' | null;
           created_at?: string;
         };
         Update: {
@@ -23,6 +31,10 @@ export interface Database {
           full_name?: string;
           phone?: string;
           role?: 'customer' | 'store_owner';
+          drug_license_number?: string | null;
+          store_certificate_path?: string | null;
+          legal_document_path?: string | null;
+          verification_status?: 'pending' | 'verified' | 'rejected' | null;
           created_at?: string;
         };
         Relationships: [];

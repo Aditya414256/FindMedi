@@ -4,13 +4,20 @@ import { supabase } from '../../lib/supabase';
 import type { Profile } from '../../types/database';
 import type { Session, User } from '@supabase/supabase-js';
 
+export interface SignUpMeta {
+  full_name: string;
+  phone: string;
+  role: 'customer' | 'store_owner';
+  drug_license_number?: string;
+}
+
 export interface AuthContextValue {
   session: Session | null;
   user: User | null;
   profile: Profile | null;
   loading: boolean;
   profileLoading: boolean;
-  signUp: (email: string, password: string, meta: { full_name: string; phone: string; role: 'customer' | 'store_owner' }) => Promise<void>;
+  signUp: (email: string, password: string, meta: SignUpMeta) => Promise<{ userId: string | null; hasSession: boolean }>;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -68,13 +75,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, [fetchProfile]);
 
-  const signUp = useCallback(async (email: string, password: string, meta: { full_name: string; phone: string; role: 'customer' | 'store_owner' }) => {
-    const { error } = await supabase.auth.signUp({
+  const signUp = useCallback(async (email: string, password: string, meta: SignUpMeta) => {
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: meta },
     });
     if (error) throw error;
+    return {
+      userId: data.user?.id ?? null,
+      hasSession: Boolean(data.session),
+    };
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {

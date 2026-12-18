@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { UserPlus, Loader2 } from 'lucide-react';
+import { UserPlus, Loader2, Upload, FileText, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from './useAuth';
+import { supabase } from '../../lib/supabase';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { BRAND } from '../../config/brand';
+import { ACCEPTED_PRESCRIPTION_TYPES, MAX_PRESCRIPTION_SIZE } from '../../config/constants';
 
 export function SignupPage() {
   const { signUp, session, profile, loading: authLoading } = useAuth();
@@ -16,7 +18,12 @@ export function SignupPage() {
     full_name: '',
     phone: '',
     role: 'customer' as 'customer' | 'store_owner',
+    drug_license_number: '',
   });
+  const [storeCertFile, setStoreCertFile] = useState<File | null>(null);
+  const [legalDocFile, setLegalDocFile] = useState<File | null>(null);
+  const storeCertRef = useRef<HTMLInputElement>(null);
+  const legalDocRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState(false);
 
   if (authLoading) {
@@ -32,19 +39,75 @@ export function SignupPage() {
 
   const update = (field: string, value: string) => setForm(f => ({ ...f, [field]: value }));
 
+  const validateDocFile = (file: File): boolean => {
+    if (!ACCEPTED_PRESCRIPTION_TYPES.includes(file.type)) {
+      toast.error('Only JPG, PNG, or PDF files are accepted.');
+      return false;
+    }
+    if (file.size > MAX_PRESCRIPTION_SIZE) {
+      toast.error('File must be under 5 MB.');
+      return false;
+    }
+    return true;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (form.password.length < 6) {
       toast.error('Password must be at least 6 characters');
       return;
     }
+    if (form.role === 'store_owner') {
+      if (!form.drug_license_number.trim()) {
+        toast.error('Please enter your Drug License / Store Registration number');
+        return;
+      }
+      if (!storeCertFile) {
+        toast.error('Please upload your Store Certificate / Drug License');
+        return;
+      }
+      if (!legalDocFile) {
+        toast.error('Please upload your other legal document (GST / Shop Act / Pharmacist Reg.)');
+        return;
+      }
+    }
+
     setLoading(true);
     try {
-      await signUp(form.email, form.password, {
+      const { userId, hasSession } = await signUp(form.email, form.password, {
         full_name: form.full_name,
         phone: form.phone,
         role: form.role,
+        ...(form.role === 'store_owner'
+          ? { drug_license_number: form.drug_license_number.trim() }
+          : {}),
       });
+
+      if (form.role === 'store_owner' && userId && hasSession && storeCertFile && legalDocFile) {
+        const certExt = storeCertFile.name.split('.').pop() || 'pdf';
+        const legalExt = legalDocFile.name.split('.').pop() || 'pdf';
+        const certPath = `${userId}/store-certificate-${Date.now()}.${certExt}`;
+        const legalPath = `${userId}/legal-document-${Date.now()}.${legalExt}`;
+
+        const [{ error: certErr }, { error: legalErr }] = await Promise.all([
+          supabase.storage.from('store-documents').upload(certPath, storeCertFile, { upsert: false }),
+          supabase.storage.from('store-documents').upload(legalPath, legalDocFile, { upsert: false }),
+        ]);
+
+        if (certErr) throw certErr;
+        if (legalErr) throw legalErr;
+
+        const { error: profileErr } = await supabase
+          .from('profiles')
+          .update({
+            drug_license_number: form.drug_license_number.trim(),
+            store_certificate_path: certPath,
+            legal_document_path: legalPath,
+          })
+          .eq('id', userId);
+        if (profileErr) throw profileErr;
+      }
+
       toast.success('Account created! Logging you in…');
       navigate(form.role === 'store_owner' ? '/dashboard/setup' : '/catalog');
     } catch (err: any) {
@@ -96,7 +159,111 @@ export function SignupPage() {
               </div>
             </fieldset>
 
-            <Button type="submit" loading={loading} icon={<UserPlus className="h-4 w-4" strokeWidth={1.5} />}>
+            {form.role === 'store_owner' && (
+              <div className="space-y-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-neutral-600">
+                  Store legal documents
+                </p>
+
+                <Input
+                  label="Drug license number"
+                  required
+                  value={form.drug_license_number}
+                  onChange={e => update('drug_license_number', e.target.value)}
+                  placeholder="e.g. DL-MH-123456"
+                />
+
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-neutral-700">
+                    Store certificate (Drug License)
+                  </label>
+                  <input
+                    ref={storeCertRef}
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    className="hidden"
+                    onChange={e => {
+                      const f = e.target.files?.[0];
+                      if (f && validateDocFile(f)) setStoreCertFile(f);
+                    }}
+                  />
+                  {!storeCertFile ? (
+                    <button
+                      type="button"
+                      onClick={() => storeCertRef.current?.click()}
+                      className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-white px-3 py-2.5 text-xs font-medium text-neutral-600 hover:border-primary-400 hover:bg-primary-50/50 transition-colors"
+                    >
+                      <Upload className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                      Upload Store Certificate (JPG, PNG, PDF)
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2">
+                      <FileText className="h-4 w-4 shrink-0 text-primary-600" strokeWidth={1.5} />
+                      <span className="flex-1 min-w-0 break-words text-xs font-medium text-neutral-800">
+                        {storeCertFile.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStoreCertFile(null);
+                          if (storeCertRef.current) storeCertRef.current.value = '';
+                        }}
+                        className="rounded p-1 text-neutral-400 hover:text-accent"
+                        aria-label="Remove store certificate"
+                      >
+                        <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-neutral-700">
+                    Other legal document (GST / Shop Act / Pharmacist Reg.)
+                  </label>
+                  <input
+                    ref={legalDocRef}
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    className="hidden"
+                    onChange={e => {
+                      const f = e.target.files?.[0];
+                      if (f && validateDocFile(f)) setLegalDocFile(f);
+                    }}
+                  />
+                  {!legalDocFile ? (
+                    <button
+                      type="button"
+                      onClick={() => legalDocRef.current?.click()}
+                      className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-white px-3 py-2.5 text-xs font-medium text-neutral-600 hover:border-primary-400 hover:bg-primary-50/50 transition-colors"
+                    >
+                      <Upload className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                      Upload Legal Document (JPG, PNG, PDF)
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2">
+                      <FileText className="h-4 w-4 shrink-0 text-primary-600" strokeWidth={1.5} />
+                      <span className="flex-1 min-w-0 break-words text-xs font-medium text-neutral-800">
+                        {legalDocFile.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLegalDocFile(null);
+                          if (legalDocRef.current) legalDocRef.current.value = '';
+                        }}
+                        className="rounded p-1 text-neutral-400 hover:text-accent"
+                        aria-label="Remove legal document"
+                      >
+                        <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <Button type="submit" loading={loading} className="w-full" icon={<UserPlus className="h-4 w-4" strokeWidth={1.5} />}>
               Create account
             </Button>
           </form>

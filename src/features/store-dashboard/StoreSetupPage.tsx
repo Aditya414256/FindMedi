@@ -10,7 +10,7 @@ import { Button } from '../../components/ui/Button';
 import type { Store } from '../../types/database';
 
 export function StoreSetupPage() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
@@ -92,6 +92,19 @@ export function StoreSetupPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-bold">{store ? 'Store settings' : 'Set up your store'}</h1>
+      {profile?.drug_license_number && (
+        <Card>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs text-neutral-500">Drug license number</p>
+              <p className="text-sm font-semibold text-neutral-900">{profile.drug_license_number}</p>
+            </div>
+            <span className="inline-flex w-fit items-center rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-800 capitalize">
+              Verification: {profile.verification_status ?? 'pending'}
+            </span>
+          </div>
+        </Card>
+      )}
       <Card>
         <div className="flex flex-col gap-4">
           <Input label="Store name" required value={form.name} onChange={e => update('name', e.target.value)} placeholder="e.g. MedPlus Pharmacy" />
